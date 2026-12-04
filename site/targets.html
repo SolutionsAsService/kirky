@@ -2,22 +2,22 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kirky targets: LLVM, JavaScript, C99</title>
-<meta name="description" content="One kirky function, three compilers: the real emitted LLVM IR, JavaScript and C99 for the same fib.">
+<title>kirky targets: LLVM, JavaScript, C99, WebAssembly</title>
+<meta name="description" content="One kirky function, four targets: the real emitted LLVM IR, JavaScript, C99 and wasm32 IR for the same fib.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://kirky.shadw.app/targets">
-<meta property="og:type" content="website"><meta property="og:title" content="kirky targets: LLVM, JavaScript, C99"><meta property="og:description" content="One kirky function, three compilers: the real emitted LLVM IR, JavaScript and C99 for the same fib.">
+<meta property="og:type" content="website"><meta property="og:title" content="kirky targets: LLVM, JavaScript, C99, WebAssembly"><meta property="og:description" content="One kirky function, four targets: the real emitted LLVM IR, JavaScript, C99 and wasm32 IR for the same fib.">
 <meta property="og:url" content="https://kirky.shadw.app/targets">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#c8ff2e">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</a>
 <nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html" aria-current="page">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
 <main id="main"><div class="wrap">
-<div class="pagehead"><h1>Three targets</h1><p class="lede">Pick with <code>--target llvm|js|c</code>. The source never changes. Below is the real output for the same <code>fib</code>.</p></div>
-<section class="block"><h2>Source</h2><pre><code>yo chat
+<div class="pagehead"><h1>Four targets</h1><p class="lede">Pick with <code>--target llvm|js|c|wasm</code>. The source never changes. Below is the real output for the same <code>fib</code>.</p></div>
+<section class="block"><h2><span class="n">00</span>Source</h2><pre data-t="fib.ky"><code>yo chat
 
 cook fib(n: rizz) -&gt; rizz
   sus n &lt; 2
@@ -32,12 +32,14 @@ ong
 
 touch grass
 </code></pre></section>
-<section class="block" id="llvm"><h2>LLVM IR</h2><p>The default. Textual IR with opaque pointers, handed to clang for optimisation and native code.</p><pre><code></code></pre></section>
-<section class="block" id="js"><h2>JavaScript</h2><p>One 64 MB ArrayBuffer is linear memory, so pointers, structs and <code>rent</code> behave as on native. 64-bit integers are BigInt. Runs in node, browsers and workers.</p><pre><code></code></pre></section>
-<section class="block" id="c"><h2>C99</h2><p>Readable C, build with <code>clang -fwrapv</code>. libc symbols are bound with asm aliases so user declarations never collide.</p><pre><code></code></pre></section>
-<section class="block"><h2>Hello, three ways</h2><p>The one-line <code>yap("we are so back")</code> becomes:</p><pre><code>declare i32 @<b class="hit">printf</b>(ptr, ...)
+<section class="block" id="llvm"><h2>LLVM IR</h2><p>The default. Textual IR with opaque pointers, handed to clang for optimisation and native code.</p><pre data-t="LLVM IR"><code></code></pre></section>
+<section class="block" id="js"><h2>JavaScript</h2><p>One 64 MB ArrayBuffer is linear memory, so pointers, structs and <code>rent</code> behave as on native. 64-bit integers are BigInt. Runs in node, browsers and workers.</p><pre data-t="JavaScript"><code></code></pre></section>
+<section class="block" id="wasm"><h2>WebAssembly</h2><p><code>kirky build --target wasm</code> emits LLVM IR for <code>wasm32</code> and has clang and wasm-ld link a real <code>.wasm</code> module, plus a small node host that supplies <code>printf</code>, <code>calloc</code> and friends. The IR below is the same function as above, retargeted. The landing page's <code>hello</code> is 366 bytes of wasm.</p><pre data-t="WebAssembly (wasm32 IR)"><code></code></pre></section>
+<section class="block" id="c"><h2>C99</h2><p>Readable C, build with <code>clang -fwrapv</code>. libc symbols are bound with asm aliases so user declarations never collide.</p><pre data-t="C99"><code></code></pre></section>
+<section class="block"><h2>Hello, four ways</h2><p>The one-line <code>yap("we are so back")</code> becomes:</p><pre data-t="hello, four ways"><code>declare i32 @<b class="hit">printf</b>(ptr, ...)
 <b class="hit">$w</b>(&quot;we are so back\n&quot;);
-<b class="hit">ky_printf</b>(&quot;we are so back\n&quot;);</code></pre></section>
+<b class="hit">ky_printf</b>(&quot;we are so back\n&quot;);
+00 <b class="hit">61 73 6D</b> 01 00 00 00 ...</code></pre></section>
 </div></main>
-<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+<footer><div class="wrap"><div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</div><div class="links"><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><small>3053 lines of C. LLVM, JS, C99 and WASM. MIT licensed. touch grass.</small></div></footer>
 </body></html>

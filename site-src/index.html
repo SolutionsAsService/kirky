@@ -4,32 +4,34 @@
 </head><body>
 {{nav}}
 <main id="main">
-<div class="hero-title"><h1>A systems language <em>in brainrot.</em> One source, three targets.</h1></div>
+<div class="hero-title"><h1>A systems language <em>in brainrot.</em> One source, {{fig:targets}} targets.</h1><p class="sub">A small programming language. Write it once, compile it to LLVM, JavaScript, C99 or WebAssembly.</p><div class="mascot" aria-hidden="true">{{mascot}}</div></div>
 <div class="poster"><div class="poster-grid">
   <div class="compile">
-    <a class="src" href="targets.html" aria-label="One kirky source, compiled to {{fig:targets}} targets"><small>ONE SOURCE &middot; {{fig:targets}} TARGETS &darr;</small><code><span class="mk">yap</span>("we are so back")</code></a>
+    <a class="src" href="targets.html" aria-label="One kirky source, compiled to {{fig:targets}} targets"><small>ONE SOURCE (yap = print) &middot; {{fig:targets}} TARGETS &darr;</small><code><span class="mk">yap</span>("we are so back")</code></a>
     <div class="strips">
-      <a class="strip s-llvm" href="targets.html#llvm"><div class="tag"><b>LLVM</b><span>{{fig:llvm_lines}} lines</span></div><div class="body"><pre>{{snipm:llvm}}</pre><div class="bar-len" style="--n:{{fig:llvm_pct}}"></div></div></a>
-      <a class="strip s-js" href="targets.html#js"><div class="tag"><b>JS</b><span>{{fig:js_lines}} lines</span></div><div class="body"><pre>{{snipm:js}}</pre><div class="bar-len" style="--n:{{fig:js_pct}}"></div></div></a>
-      <a class="strip s-c" href="targets.html#c"><div class="tag"><b>C99</b><span>{{fig:c_lines}} lines</span></div><div class="body"><pre>{{snipm:c}}</pre><div class="bar-len" style="--n:{{fig:c_pct}}"></div></div></a>
+      <a class="strip s-llvm" href="targets.html#llvm"><div class="tag"><b>LLVM</b><span>{{fig:llvm_bytes}} bytes</span></div><div class="body"><pre>{{snipm:llvm}}</pre><div class="bar-len" style="--n:{{fig:llvm_pct}}"></div></div></a>
+      <a class="strip s-js" href="targets.html#js"><div class="tag"><b>JS</b><span>{{fig:js_bytes}} bytes</span></div><div class="body"><pre>{{snipm:js}}</pre><div class="bar-len" style="--n:{{fig:js_pct}}"></div></div></a>
+      <a class="strip s-c" href="targets.html#c"><div class="tag"><b>C99</b><span>{{fig:c_bytes}} bytes</span></div><div class="body"><pre>{{snipm:c}}</pre><div class="bar-len" style="--n:{{fig:c_pct}}"></div></div></a>
+      <a class="strip s-wasm" href="targets.html#wasm"><div class="tag"><b>WASM</b><span>{{fig:wasm_bytes}} bytes</span></div><div class="body"><pre>{{snipm:wasm}}</pre><div class="bar-len" style="--n:{{fig:wasm_pct}}"></div></div></a>
     </div>
   </div>
   <div class="tiles">
-    <a class="tile wide t-acid" href="playground.html"><span class="name">Playground</span><span class="row"><span class="fig">{{fig:wasm_kb}} KB<small>the whole compiler runs in this tab</small></span><span class="play-mark" aria-hidden="true"></span></span></a>
-    <a class="tile t-hot" href="language.html"><span class="name">Language</span><span class="fig">{{fig:words}}<small>reserved words</small></span></a>
-    <a class="tile t-cobalt" href="examples.html"><span class="name">Examples</span><span class="fig">{{fig:examples}}<small>programs, {{fig:runs}} identical runs</small></span></a>
-    <a class="tile wide t-orange" href="get.html"><span class="name">Get</span><span class="row"><span class="fig">{{fig:cloc}}<small>lines of C, no dependencies</small></span></span></a>
+    <a class="tile wide t-paper" href="playground.html"><span class="name">Playground</span><span class="row"><span class="fig">{{fig:wasm_kb}} KB<small>the whole compiler runs in this tab</small></span><span class="play-mark" aria-hidden="true"></span></span></a>
+    <a class="tile t-pop" href="language.html"><span class="name">Language</span><span class="fig">{{fig:words}}<small>reserved words</small></span></a>
+    <a class="tile t-violet" href="examples.html"><span class="name">Examples</span><span class="fig">{{fig:examples}}<small>programs. {{fig:tests}} programs x 4 targets = {{fig:runs}} runs, compared at build</small></span></a>
+    <a class="tile wide t-sun" href="get.html"><span class="name">Get it</span><span class="row"><span class="fig">{{fig:cloc}}<small>lines of C, build it yourself</small></span></span></a>
   </div>
 </div></div>
 
 <div class="wrap">
-<section class="block"><h2>What it looks like</h2>
-<div class="two"><div><h3>fib.ky</h3><pre><code>{{fib-src}}</code></pre></div><div><h3>runs the same everywhere</h3><p>That file compiles to LLVM IR, JavaScript and C99. Output is byte for byte the same on all three, checked on every build.</p><div class="cta"><a class="btn" href="playground.html#ex=hello">Try it</a><a class="btn alt" href="language.html">Read the words</a></div></div></div>
+<section class="block"><h2><span class="n">01</span>What it looks like</h2>
+<div class="two"><div><pre data-t="fib.ky"><code>{{fib-src}}</code></pre></div><div><h3>runs the same everywhere</h3><p>That file compiles to LLVM IR, JavaScript, C99 and WebAssembly. Output is byte for byte the same on all four, checked on every build.</p><div class="cta"><a class="btn" href="playground.html#ex=hello">Try it</a><a class="btn alt" href="language.html">Read the words</a></div></div></div>
 </section>
-<section class="block"><h2>Why it exists</h2>
-<div class="cols"><div><h3>Low level</h3><p>Pointers, structs, <code>rent</code> and <code>evict</code>, <code>later</code> for defer, C interop with <code>fanum tax</code>. Think Go meets Rust, with fewer rules and more slang.</p></div><div><h3>Real toolchain</h3><p>The native path emits LLVM IR and hands it to clang. No interpreter hiding behind the jokes.</p></div><div><h3>Many targets</h3><p>Same source, same output on LLVM, JS and C. The JS target runs in browsers, node and workers.</p></div></div></section>
-<section class="block"><h2>Proof, not vibes</h2><p>Every example and test program, run on every target, compared against the expected output. This table is generated from a real run when the site is built.</p>{{matrix}}</section>
-<section class="block"><h2>Start</h2><div class="cta"><a class="btn" href="playground.html">Open the playground</a><a class="btn alt" href="get.html">Build it from source</a></div></section>
+<section class="block"><h2><span class="n">02</span>Why it exists</h2>
+<div class="cols"><div><h3>Low level</h3><p>Pointers, structs, <code>rent</code> and <code>evict</code>, <code>later</code> for defer, C interop with <code>fanum tax</code>. Think Go meets Rust, with fewer rules and more slang.</p></div><div><h3>Real toolchain</h3><p>The native path emits LLVM IR and hands it to clang. No interpreter hiding behind the jokes.</p></div><div><h3>Many targets</h3><p>Same source, same output on LLVM, JS, C99 and WASM. The JS target runs in browsers, node and workers.</p></div></div></section>
+<div class="marquee" aria-hidden="true"><div>{{marquee}}</div></div>
+<section class="block"><h2><span class="n">03</span>Proof, not vibes</h2><p>Bars above are bytes of emitted output; the JS figure includes its embedded runtime. The WebAssembly target builds from the command line (it needs clang and wasm-ld); the playground compiles to JS and runs it in the tab. Every example and test program, run on every target, compared against the expected output. This table is generated from a real run when the site is built.</p>{{matrix}}</section>
+<section class="block"><h2><span class="n">04</span>Start</h2><div class="cta"><a class="btn" href="playground.html">Open the playground</a><a class="btn alt" href="get.html">Build it from source</a></div></section>
 </div>
 </main>
 {{footer}}

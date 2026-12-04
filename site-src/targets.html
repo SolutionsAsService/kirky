@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-{{head:kirky targets: LLVM, JavaScript, C99|One kirky function, three compilers: the real emitted LLVM IR, JavaScript and C99 for the same fib.}}
+{{head:kirky targets: LLVM, JavaScript, C99, WebAssembly|One kirky function, four targets: the real emitted LLVM IR, JavaScript, C99 and wasm32 IR for the same fib.}}
 </head><body>
 {{nav}}
 <main id="main"><div class="wrap">
-<div class="pagehead"><h1>Three targets</h1><p class="lede">Pick with <code>--target llvm|js|c</code>. The source never changes. Below is the real output for the same <code>fib</code>.</p></div>
-<section class="block"><h2>Source</h2><pre><code>{{fib-src}}</code></pre></section>
-<section class="block" id="llvm"><h2>LLVM IR</h2><p>The default. Textual IR with opaque pointers, handed to clang for optimisation and native code.</p><pre><code>{{fib-llvm}}</code></pre></section>
-<section class="block" id="js"><h2>JavaScript</h2><p>One 64 MB ArrayBuffer is linear memory, so pointers, structs and <code>rent</code> behave as on native. 64-bit integers are BigInt. Runs in node, browsers and workers.</p><pre><code>{{fib-js}}</code></pre></section>
-<section class="block" id="c"><h2>C99</h2><p>Readable C, build with <code>clang -fwrapv</code>. libc symbols are bound with asm aliases so user declarations never collide.</p><pre><code>{{fib-c}}</code></pre></section>
-<section class="block"><h2>Hello, three ways</h2><p>The one-line <code>yap("we are so back")</code> becomes:</p><pre><code>{{snipm:llvm}}
+<div class="pagehead"><h1>Four targets</h1><p class="lede">Pick with <code>--target llvm|js|c|wasm</code>. The source never changes. Below is the real output for the same <code>fib</code>.</p></div>
+<section class="block"><h2><span class="n">00</span>Source</h2><pre data-t="fib.ky"><code>{{fib-src}}</code></pre></section>
+<section class="block" id="llvm"><h2>LLVM IR</h2><p>The default. Textual IR with opaque pointers, handed to clang for optimisation and native code.</p><pre data-t="LLVM IR"><code>{{fib-llvm}}</code></pre></section>
+<section class="block" id="js"><h2>JavaScript</h2><p>One 64 MB ArrayBuffer is linear memory, so pointers, structs and <code>rent</code> behave as on native. 64-bit integers are BigInt. Runs in node, browsers and workers.</p><pre data-t="JavaScript"><code>{{fib-js}}</code></pre></section>
+<section class="block" id="wasm"><h2>WebAssembly</h2><p><code>kirky build --target wasm</code> emits LLVM IR for <code>wasm32</code> and has clang and wasm-ld link a real <code>.wasm</code> module, plus a small node host that supplies <code>printf</code>, <code>calloc</code> and friends. The IR below is the same function as above, retargeted. The landing page's <code>hello</code> is {{fig:wasm_bytes}} bytes of wasm.</p><pre data-t="WebAssembly (wasm32 IR)"><code>{{fib-wasm}}</code></pre></section>
+<section class="block" id="c"><h2>C99</h2><p>Readable C, build with <code>clang -fwrapv</code>. libc symbols are bound with asm aliases so user declarations never collide.</p><pre data-t="C99"><code>{{fib-c}}</code></pre></section>
+<section class="block"><h2>Hello, four ways</h2><p>The one-line <code>yap("we are so back")</code> becomes:</p><pre data-t="hello, four ways"><code>{{snipm:llvm}}
 {{snipm:js}}
-{{snipm:c}}</code></pre></section>
+{{snipm:c}}
+{{snipm:wasm}}</code></pre></section>
 </div></main>
 {{footer}}
 </body></html>

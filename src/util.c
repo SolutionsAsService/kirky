@@ -155,10 +155,12 @@ void ky_fail(int line, const char *fmt, ...) {
 #endif
 }
 
+int ky_for_wasm;
 int ky_compile(const char *src, size_t n, int backend, Buf *out) {
 #ifndef KY_WASM
   if (setjmp(ky_jmp)) return 1;
 #endif
+  ky_for_wasm = backend == BE_WASM;
   Program *p = ky_parse(src, n);
   ky_sema(p);
   if (backend == BE_JS) gen_js(p, out);

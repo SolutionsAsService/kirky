@@ -6,7 +6,7 @@ function load() {
   return modPromise;
 }
 
-export const BACKEND = { llvm: 0, js: 1, c: 2 };
+export const BACKEND = { llvm: 0, js: 1, c: 2, wasm: 3 };
 
 /** Compile kirky source. Resolves {code} or {error, line}. A fresh instance per call keeps state clean after a trap. */
 export async function compile(src, backend) {

@@ -1,4 +1,4 @@
-"""kirky test runner: python tests/run.py [--target llvm|js|c|all]
+"""kirky test runner: python tests/run.py [--target llvm|js|c|wasm|all]
 
 examples/*.ky and tests/*.ky with a sibling .out file are compiled with every target and
 must print the same output (and exit with .code, default 0).
@@ -11,7 +11,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = os.path.join(ROOT, 'kirky.exe' if sys.platform == 'win32' else 'kirky')
-targets = ['llvm', 'c', 'js']
+targets = ['llvm', 'c', 'js', 'wasm']
 if '--target' in sys.argv:
     t = sys.argv[sys.argv.index('--target') + 1]
     targets = targets if t == 'all' else [t]

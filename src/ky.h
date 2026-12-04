@@ -115,7 +115,7 @@ Program *ky_parse(const char *src, size_t n);   /* syntax only */
 void ky_sema(Program *p);                       /* type check + annotate */
 
 /* ---------------------------------------------------------------- backends */
-enum { BE_LLVM = 0, BE_JS = 1, BE_C = 2 };
+enum { BE_LLVM = 0, BE_JS = 1, BE_C = 2, BE_WASM = 3 };
 void gen_llvm(Program *p, Buf *out);
 void gen_js(Program *p, Buf *out);
 void gen_c(Program *p, Buf *out);

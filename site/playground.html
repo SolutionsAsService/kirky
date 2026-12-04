@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</a>
 <nav aria-label="Main"><a href="playground.html" aria-current="page">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
 <main id="main"><div class="wrap">
 <div class="pagehead"><h1>Playground</h1><p class="lede">The real compiler, 110 KB of wasm, in your tab. Ctrl+Enter runs. Output runs as JS in a worker.</p></div>
@@ -22,12 +22,12 @@
 <div class="tools"><label for="ex">example</label><select id="ex"></select><button class="run" id="run" type="button">run &#9654;</button><button class="run" id="share" type="button" style="background:var(--paper)">copy link</button></div>
 <textarea id="src" spellcheck="false" aria-label="kirky source"></textarea></section>
 <section><h2>output</h2><pre id="out" aria-live="polite"></pre>
-<div class="tools"><label for="tg">generated</label><select id="tg"><option value="js">JavaScript</option><option value="llvm">LLVM IR</option><option value="c">C99</option></select></div>
+<div class="tools"><label for="tg">generated</label><select id="tg"><option value="js">JavaScript</option><option value="llvm">LLVM IR</option><option value="wasm">WebAssembly (wasm32 IR)</option><option value="c">C99</option></select></div>
 <pre id="gen"></pre><div id="status">loading compiler&hellip;</div></section>
 </div>
 <noscript><p>The playground needs JavaScript and WebAssembly.</p></noscript>
 </div></main>
-<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+<footer><div class="wrap"><div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</div><div class="links"><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><small>3053 lines of C. LLVM, JS, C99 and WASM. MIT licensed. touch grass.</small></div></footer>
 <script type="module">
 import { compile, runJs, BACKEND } from './kirky.js';
 import examples from './examples.js';

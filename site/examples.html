@@ -10,14 +10,14 @@
 <meta property="og:url" content="https://kirky.shadw.app/examples">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#c8ff2e">
-<link rel="stylesheet" href="style.css"> real kirky programs, each verified to print the same output on LLVM, JS and C.}}
+<link rel="stylesheet" href="style.css"> real kirky programs, each verified to print the same output on LLVM, JS, C99 and WASM.}}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</a>
 <nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html" aria-current="page">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
 <main id="main"><div class="wrap">
-<div class="pagehead"><h1>Examples</h1><p class="lede">5 programs. Each one is checked on all three targets, every build.</p></div>
-<article class="ex" id="ffi_and_strings"><header><h3>talking to libc</h3><a href="playground.html#ex=ffi_and_strings">open in playground &rarr;</a></header><p><code>fanum tax</code> imports <code>puts</code>, <code>printf</code> and <code>strlen</code>. <code>yap</code> strings are a pointer plus a length; pass <code>.ptr</code> to C.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<div class="pagehead"><h1>Examples</h1><p class="lede">5 programs. Each one is checked on all four targets, every build.</p></div>
+<article class="ex" id="ffi_and_strings"><header><h3>talking to libc</h3><a href="playground.html#ex=ffi_and_strings">open in playground &rarr;</a></header><p><code>fanum tax</code> imports <code>puts</code>, <code>printf</code> and <code>strlen</code>. <code>yap</code> strings are a pointer plus a length; pass <code>.ptr</code> to C.</p><pre data-t="ffi_and_strings.ky"><code><span class="kw">yo</span> <span class="kw">chat</span>
 <span class="cm">ngl talking to libc, yap strings are {ptr, len}, later runs on the way out</span>
 
 <span class="kw">fanum</span> <span class="kw">tax</span> puts(s: *<span class="ty">npc</span>) -&gt; <span class="ty">rizz</span>
@@ -48,7 +48,7 @@
 
 <span class="kw">touch</span> <span class="kw">grass</span>
 </code></pre></article>
-<article class="ex" id="fizzbuzz"><header><h3>fizzbuzz</h3><a href="playground.html#ex=fizzbuzz">open in playground &rarr;</a></header><p>Ranges with <code>mog</code>, an <code>sus</code> / <code>nah sus</code> / <code>nah</code> chain, and <code>%</code>.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<article class="ex" id="fizzbuzz"><header><h3>fizzbuzz</h3><a href="playground.html#ex=fizzbuzz">open in playground &rarr;</a></header><p>Ranges with <code>mog</code>, an <code>sus</code> / <code>nah sus</code> / <code>nah</code> chain, and <code>%</code>.</p><pre data-t="fizzbuzz.ky"><code><span class="kw">yo</span> <span class="kw">chat</span>
 <span class="cm">ngl classic. no cap this is the interview question</span>
 
 <span class="kw">cook</span> main()
@@ -67,7 +67,7 @@
 
 <span class="kw">touch</span> <span class="kw">grass</span>
 </code></pre></article>
-<article class="ex" id="hello"><header><h3>hello</h3><a href="playground.html#ex=hello">open in playground &rarr;</a></header><p>The whole language shape in six lines: the opener, one <code>cook</code>, the closer.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<article class="ex" id="hello"><header><h3>hello</h3><a href="playground.html#ex=hello">open in playground &rarr;</a></header><p>The whole language shape in six lines: the opener, one <code>cook</code>, the closer.</p><pre data-t="hello.ky"><code><span class="kw">yo</span> <span class="kw">chat</span>
 <span class="cm">ngl the smallest kirky program</span>
 
 <span class="kw">cook</span> main()
@@ -76,7 +76,7 @@
 
 <span class="kw">touch</span> <span class="kw">grass</span>
 </code></pre></article>
-<article class="ex" id="linked_list"><header><h3>linked list</h3><a href="playground.html#ex=linked_list">open in playground &rarr;</a></header><p>Heap nodes with <code>rent</code>, a pointer walk with <code>grind</code>, and <code>later</code> freeing the whole list when <code>main</code> exits.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<article class="ex" id="linked_list"><header><h3>linked list</h3><a href="playground.html#ex=linked_list">open in playground &rarr;</a></header><p>Heap nodes with <code>rent</code>, a pointer walk with <code>grind</code>, and <code>later</code> freeing the whole list when <code>main</code> exits.</p><pre data-t="linked_list.ky"><code><span class="kw">yo</span> <span class="kw">chat</span>
 <span class="cm">ngl a linked list with manual memory. rent = calloc, evict = free, later = defer</span>
 
 <span class="kw">drip</span> Node
@@ -126,7 +126,7 @@
 
 <span class="kw">touch</span> <span class="kw">grass</span>
 </code></pre></article>
-<article class="ex" id="sigma_math"><header><h3>sigma math</h3><a href="playground.html#ex=sigma_math">open in playground &rarr;</a></header><p>Structs, floats, casts with <code>glowup</code>, a sieve on rented memory, shifts and unsigned arithmetic.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<article class="ex" id="sigma_math"><header><h3>sigma math</h3><a href="playground.html#ex=sigma_math">open in playground &rarr;</a></header><p>Structs, floats, casts with <code>glowup</code>, a sieve on rented memory, shifts and unsigned arithmetic.</p><pre data-t="sigma_math.ky"><code><span class="kw">yo</span> <span class="kw">chat</span>
 <span class="cm">ngl structs, floats, casts, arrays, bit tricks, constants</span>
 
 <span class="kw">bussin</span> SKIBIDI_LIMIT: <span class="ty">gyatt</span> = 50
@@ -196,5 +196,5 @@
 <span class="kw">touch</span> <span class="kw">grass</span>
 </code></pre></article>
 </div></main>
-<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+<footer><div class="wrap"><div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</div><div class="links"><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><small>3053 lines of C. LLVM, JS, C99 and WASM. MIT licensed. touch grass.</small></div></footer>
 </body></html>

@@ -13,19 +13,20 @@
 <link rel="stylesheet" href="style.css"> lines of C23 and clang, nothing else.}}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</a>
 <nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html" aria-current="page">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
 <main id="main"><div class="wrap">
-<div class="pagehead"><h1>Get it</h1><p class="lede">3027 lines of C23. Needs clang. The LLVM target also needs clang at run time; the JS target needs node to run.</p></div>
-<section class="block"><h2>Build</h2><pre><code>git clone https://github.com/SolutionsAsService/kirky
+<div class="pagehead"><h1>Get it</h1><p class="lede">3053 lines of C23. Needs clang. The LLVM target also needs clang at run time; the JS target needs node to run.</p></div>
+<section class="block"><h2><span class="n">01</span>Build</h2><pre data-t="build"><code>git clone https://github.com/SolutionsAsService/kirky
 cd kirky
 clang -std=c23 -O2 src/*.c -o kirky</code></pre><p>Or run <code>make</code> (Linux, macOS) or <code>build.cmd</code> (Windows).</p></section>
-<section class="block"><h2>Use</h2><pre><code>kirky run examples/hello.ky                 # LLVM, then run
+<section class="block"><h2><span class="n">02</span>Use</h2><pre data-t="use"><code>kirky run examples/hello.ky                 # LLVM, then run
 kirky run examples/hello.ky --target js     # JavaScript via node
 kirky run examples/hello.ky --target c      # C99 via clang
 kirky build examples/hello.ky -o hello      # native executable
-kirky emit examples/hello.ky --target js    # print generated code</code></pre></section>
-<section class="block"><h2>The playground</h2><p>It is the same C compiler built to a 110 KB wasm module with <code>--target=wasm32</code>. Rebuild the site with <code>node tools/build_site.mjs</code>.</p><div class="cta"><a class="btn" href="playground.html">Open it</a><a class="btn alt" href="https://github.com/SolutionsAsService/kirky">Source on GitHub</a></div></section>
+kirky emit examples/hello.ky --target js    # print generated code
+kirky build examples/hello.ky --target wasm  # hello.wasm + hello.mjs host</code></pre></section>
+<section class="block"><h2><span class="n">03</span>The playground</h2><p>It is the same C compiler built to a 110 KB wasm module with <code>--target=wasm32</code>. Rebuild the site with <code>node tools/build_site.mjs</code>.</p><div class="cta"><a class="btn" href="playground.html">Open it</a><a class="btn alt" href="https://github.com/SolutionsAsService/kirky">Source on GitHub</a></div></section>
 </div></main>
-<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+<footer><div class="wrap"><div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="37" r="24" fill="#ff4fa3" style="stroke:var(--ink)" stroke-width="5"/><rect x="21.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><rect x="35.5" y="27" width="7" height="14" rx="3.5" style="fill:var(--ink)"/><path d="M24 47q8 7 16 0" fill="none" style="stroke:var(--ink)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 13C32 6 26 4 21 6c1 5 5 8 11 7zM32 13c0-7 6-9 11-7-1 5-5 8-11 7z" fill="#b6ff3b" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>kirky</div><div class="links"><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><small>3053 lines of C. LLVM, JS, C99 and WASM. MIT licensed. touch grass.</small></div></footer>
 </body></html>

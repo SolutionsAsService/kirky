@@ -31,12 +31,13 @@ clang -std=c23 -O2 -fwrapv -w src/*.c -o kirky     # or: make   /   build.cmd on
 ./kirky run examples/hello.ky                      # LLVM IR -> clang -> run
 ./kirky run examples/hello.ky --target js          # JavaScript, run with node
 ./kirky run examples/hello.ky --target c           # C99, compiled with clang, run
+./kirky run examples/hello.ky --target wasm        # wasm32 via clang + wasm-ld, run with node (also writes a .mjs host on build)
 ./kirky build examples/fizzbuzz.ky -o fizz         # native executable
 ./kirky emit examples/hello.ky --target js         # print the generated code
 python tests/run.py                                # every example on every target
 ```
 
-Flags: `--target llvm|js|c`, `-o FILE`, `-O0..3`, `-l LIB`, `-- args`. Environment: `KIRKY_CLANG`, `LLVM_HOME`, `KIRKY_NODE`.
+Flags: `--target llvm|js|c|wasm`, `-o FILE`, `-O0..3`, `-l LIB`, `-- args`. Environment: `KIRKY_CLANG`, `LLVM_HOME`, `KIRKY_NODE`.
 
 ## The vibe check (cheat sheet)
 
@@ -129,9 +130,10 @@ source.ky -> lexer -> parser -> sema (type check) -> LLVM IR | JavaScript | C99
 * `src/gen_llvm.c`: textual LLVM IR (opaque pointers). Locals are `alloca`s hoisted to the entry block, so `mem2reg` / SROA make them SSA at `-O1`+.
 * `src/gen_c.c`: readable C99, built with `-fwrapv`.
 * `src/gen_js.c` + `src/prelude.js`: JS with one 64 MB `ArrayBuffer` as linear memory, so pointers, structs and `rent` behave as native. i64/u64 are BigInt. Runs in node, browsers and workers.
+* `--target wasm`: the LLVM backend retargeted to wasm32, linked by clang and wasm-ld; `src/wasm_host.mjs` supplies printf, calloc and the other libc imports under node.
 * `src/wasm.c`: freestanding wasm32 entry. The same sources build `kirky.wasm`, which powers the site playground.
 
-Every example and test program must print identical output on all three targets; `python tests/run.py` checks it.
+Every example and test program must print identical output on all four targets; `python tests/run.py` checks it.
 `chonk(*T)` differs between native (8) and JS (4); the examples avoid printing it.
 
 ## The site
@@ -140,7 +142,7 @@ Every example and test program must print identical output on all three targets;
 
 ## Status
 
-v0.2: a small but real language, rewritten in C with three backends. Not yet: enums/match, generics, slices,
+v0.2: a small but real language, rewritten in C with four targets. Not yet: enums/match, generics, slices,
 fixed arrays, function pointers, multi-file modules, string concatenation.
 The intended next steps are in the issue tracker of your heart.
 

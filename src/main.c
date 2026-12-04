@@ -4,6 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+static const char HOST[] = {
+#embed "wasm_host.mjs"
+, 0 };
+
 #ifdef _WIN32
 #define EXE ".exe"
 #define NULLDEV "NUL"
@@ -17,10 +21,10 @@
 static const char *USAGE =
   "kirky " KY_VERSION " - brainrot systems language\n"
   "usage:\n"
-  "  kirky build FILE.ky [-o OUT] [--target llvm|js|c] [-O0..3] [-l LIB]\n"
-  "  kirky run   FILE.ky [--target llvm|js|c] [-O0..3] [-- ARGS]\n"
-  "  kirky emit  FILE.ky [--target llvm|js|c] [-o OUT]     (print generated code)\n"
-  "targets: llvm (native exe via clang, default), js (node/browser script), c (C99 via clang)\n"
+  "  kirky build FILE.ky [-o OUT] [--target llvm|js|c|wasm] [-O0..3] [-l LIB]\n"
+  "  kirky run   FILE.ky [--target llvm|js|c|wasm] [-O0..3] [-- ARGS]\n"
+  "  kirky emit  FILE.ky [--target llvm|js|c|wasm] [-o OUT]     (print generated code)\n"
+  "targets: llvm (native exe via clang, default), js (node/browser script), c (C99 via clang), wasm (wasm32 via clang, run with node)\n"
   "env: KIRKY_CLANG=path/to/clang, KIRKY_NODE=path/to/node\n";
 
 static char *slurp(const char *path, size_t *n) {
@@ -80,8 +84,8 @@ int main(int argc, char **argv) {
     else if (ky_streq(argv[i], "-o") && i + 1 < argc) out = argv[++i];
     else if (ky_streq(argv[i], "--target") && i + 1 < argc) {
       const char *t = argv[++i];
-      if (ky_streq(t, "llvm")) target = BE_LLVM; else if (ky_streq(t, "js")) target = BE_JS; else if (ky_streq(t, "c")) target = BE_C;
-      else { fprintf(stderr, "kirky: unknown target `%s` (llvm, js, c)\n", t); return 2; }
+      if (ky_streq(t, "llvm")) target = BE_LLVM; else if (ky_streq(t, "js")) target = BE_JS; else if (ky_streq(t, "c")) target = BE_C; else if (ky_streq(t, "wasm")) target = BE_WASM;
+      else { fprintf(stderr, "kirky: unknown target `%s` (llvm, js, c, wasm)\n", t); return 2; }
     } else if (ky_streq(argv[i], "-l") && i + 1 < argc) { strcat(libs, " -l"); strcat(libs, argv[++i]); }
     else if (argv[i][0] == '-' && argv[i][1] == 'O') opt = argv[i] + 2;
     else if (!file) file = argv[i];
@@ -101,7 +105,7 @@ int main(int argc, char **argv) {
     else fprintf(stderr, "%s: ohio! %s\n", file, ky_errbuf);
     return 1;
   }
-  const char *ext = target == BE_LLVM ? ".ll" : target == BE_JS ? ".js" : ".c";
+  const char *ext = target == BE_LLVM || target == BE_WASM ? ".ll" : target == BE_JS ? ".js" : ".c";
 
   if (is_emit) {
     if (out) { if (!spit_file(out, code.p, code.n)) { fprintf(stderr, "kirky: can not write %s\n", out); return 1; } }
@@ -121,6 +125,24 @@ int main(int argc, char **argv) {
     const char *node = getenv("KIRKY_NODE"); if (!node || !*node) node = "node";
     snprintf(cmdline, sizeof cmdline, "\"%s\" \"%s\"%s", node, path, runargs);
     int r = run_cmd(cmdline); remove(path);
+    return r;
+  }
+  if (target == BE_WASM) {
+    if (!clang_ok()) { fprintf(stderr, "kirky: clang not found. Put LLVM's bin on PATH or set KIRKY_CLANG=/path/to/clang\n"); return 1; }
+    char ll[1200], wasm[1200], host[1200], base[1100];
+    if (is_build) { if (!out) { snprintf(wasm, sizeof wasm, "%s.wasm", stem_of(file)); out = wasm; } snprintf(base, sizeof base, "%s", out); }
+    else { snprintf(base, sizeof base, "%s%skirky-run-%d.wasm", tmp_dir(), SEP, (int)(size_t)n); out = base; }
+    snprintf(ll, sizeof ll, "%s%skirky-%d.ll", tmp_dir(), SEP, (int)(size_t)n);
+    if (!spit_file(ll, code.p, code.n)) { fprintf(stderr, "kirky: can not write %s\n", ll); return 1; }
+    snprintf(cmdline, sizeof cmdline, "\"%s\" --target=wasm32 -O%s -nostdlib -fwrapv -Wno-override-module -Wl,--no-entry -Wl,--export=main -Wl,--export=__heap_base -Wl,--allow-undefined -Wl,--initial-memory=16777216 -Wl,-z,stack-size=1048576 \"%s\" -o \"%s\"", clang_path(), opt, ll, out);
+    int r = run_cmd(cmdline); remove(ll);
+    if (r != 0) { fprintf(stderr, "kirky: clang/wasm-ld rejected the generated IR (that is a kirky bug, or wasm-ld is missing)\n"); return 1; }
+    snprintf(host, sizeof host, "%s", out); { char *d = strrchr(host, '.'); if (d) *d = 0; } strcat(host, ".mjs");
+    if (!spit_file(host, HOST, sizeof HOST - 1)) { fprintf(stderr, "kirky: can not write %s\n", host); return 1; }
+    if (is_build) { printf("kirky: built %s (run with node %s)\n", out, host); return 0; }
+    const char *node = getenv("KIRKY_NODE"); if (!node || !*node) node = "node";
+    snprintf(cmdline, sizeof cmdline, "\"%s\" \"%s\"%s", node, host, runargs);
+    r = run_cmd(cmdline); remove(out); remove(host);
     return r;
   }
   if (!clang_ok()) { fprintf(stderr, "kirky: clang not found. Put LLVM's bin on PATH or set KIRKY_CLANG=/path/to/clang\n"); return 1; }

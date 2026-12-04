@@ -1,10 +1,12 @@
 #include "ky.h"
 
 #ifdef _WIN32
-#define WIN 1
+#define WIN_HOST 1
 #else
-#define WIN 0
+#define WIN_HOST 0
 #endif
+extern int ky_for_wasm;
+#define WIN (WIN_HOST && !ky_for_wasm)
 
 extern int ky_nvars;
 
