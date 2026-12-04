@@ -1,0 +1,7 @@
+{
+  "hello": { "title": "hello", "blurb": "The whole language shape in six lines: the opener, one <code>cook</code>, the closer." },
+  "fizzbuzz": { "title": "fizzbuzz", "blurb": "Ranges with <code>mog</code>, an <code>sus</code> / <code>nah sus</code> / <code>nah</code> chain, and <code>%</code>." },
+  "linked_list": { "title": "linked list", "blurb": "Heap nodes with <code>rent</code>, a pointer walk with <code>grind</code>, and <code>later</code> freeing the whole list when <code>main</code> exits." },
+  "sigma_math": { "title": "sigma math", "blurb": "Structs, floats, casts with <code>glowup</code>, a sieve on rented memory, shifts and unsigned arithmetic." },
+  "ffi_and_strings": { "title": "talking to libc", "blurb": "<code>fanum tax</code> imports <code>puts</code>, <code>printf</code> and <code>strlen</code>. <code>yap</code> strings are a pointer plus a length; pass <code>.ptr</code> to C." }
+}

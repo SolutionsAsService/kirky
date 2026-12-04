@@ -1,0 +1,78 @@
+{
+  "figures": {
+    "llvm_lines": 16,
+    "js_lines": 136,
+    "c_lines": 25,
+    "llvm_pct": 12,
+    "js_pct": 100,
+    "c_pct": 18,
+    "words": 46,
+    "examples": 5,
+    "tests": 9,
+    "runs": 27,
+    "wasm_kb": 110,
+    "cloc": 3027,
+    "targets": 3
+  },
+  "hero": {
+    "llvm": "declare i32 @printf(ptr, ...)",
+    "js": "$w(\"we are so back\\n\");",
+    "c": "ky_printf(\"we are so back\\n\");"
+  },
+  "matrix": [
+    {
+      "t": "examples/ffi_and_strings.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "examples/fizzbuzz.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "examples/hello.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "examples/linked_list.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "examples/sigma_math.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "tests/defer_order.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "tests/ohio_panics.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "tests/semantics.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    },
+    {
+      "t": "tests/short_circuit_scoping.ky",
+      "llvm": true,
+      "c": true,
+      "js": true
+    }
+  ]
+}

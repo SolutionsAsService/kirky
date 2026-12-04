@@ -59,7 +59,7 @@ cook main()
 
   lowkey big: sigma = 4000000000
   yap("unsigned", big, "shifted", big >> 4, "xor", 0xFF ^ 0x0F)
-  yap(chonk(Vec2), chonk(rizz), chonk(*npc))
+  yap(chonk(Vec2), chonk(rizz), chonk(gyatt))
   mutter("no newline then ")
   spit('!')
   spit('\n')

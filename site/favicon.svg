@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .b { fill: #0b0b0b }
+    .k { fill: #c8ff2e }
+    @media (prefers-color-scheme: dark) { .b { fill: #c8ff2e } .k { fill: #0b0b0b } }
+  </style>
+  <rect class="b" width="64" height="64" rx="10"/>
+  <path class="k" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/>
+</svg>

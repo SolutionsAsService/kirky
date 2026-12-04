@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The kirky language</title>
+<meta name="description" content="Every kirky keyword, type and built-in, with what it means in Go, Rust or C.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kirky.shadw.app/language">
+<meta property="og:type" content="website"><meta property="og:title" content="The kirky language"><meta property="og:description" content="Every kirky keyword, type and built-in, with what it means in Go, Rust or C.">
+<meta property="og:url" content="https://kirky.shadw.app/language">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c8ff2e">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html" aria-current="page">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
+<main id="main"><div class="wrap">
+<div class="pagehead"><h1>The language</h1><p class="lede">46 reserved words. Files open with <code>yo chat</code> and close with <code>touch grass</code>. Blocks end in <code>ong</code>. Statements end at a newline.</p></div>
+<section class="block"><h2>A whole program</h2><pre><code>yo chat
+
+cook fib(n: rizz) -&gt; rizz
+  sus n &lt; 2
+    yeet n
+  ong
+  yeet fib(n - 1) + fib(n - 2)
+ong
+
+cook main()
+  yap(fib(10))
+ong
+
+touch grass
+</code></pre><p>Functions are <code>cook</code>, return with <code>yeet</code>, and the entry point is <code>main</code>.</p></section>
+<section class="block"><h2>Every word</h2><h3>Shape of a file</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>yo</code></td><td><code>yo chat</code> opens every file</td><td>HAI</td></tr><tr><td><code>chat</code></td><td>second word of the opener</td><td></td></tr><tr><td><code>touch</code></td><td><code>touch grass</code> ends every file</td><td>KTHXBYE</td></tr><tr><td><code>grass</code></td><td>second word of the closer</td><td></td></tr><tr><td><code>ngl</code></td><td>line comment, to end of line</td><td>//</td></tr><tr><td><code>rant</code></td><td>block comment, runs until <code>tldr</code></td><td>/* */</td></tr><tr><td><code>tldr</code></td><td>ends a <code>rant</code></td><td></td></tr><tr><td><code>ong</code></td><td>closes every block</td><td>} / end</td></tr></tbody></table></div>
+<h3>Things you declare</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>cook</code></td><td>function: <code>cook f(a: rizz) -&gt; rizz</code></td><td>fn / func</td></tr><tr><td><code>drip</code></td><td>struct, fields are <code>name: type</code> lines</td><td>struct</td></tr><tr><td><code>bussin</code></td><td>global constant, literal only</td><td>const</td></tr><tr><td><code>fanum</code></td><td><code>fanum tax puts(s: *npc) -&gt; rizz</code> imports a C function</td><td>extern</td></tr><tr><td><code>tax</code></td><td>second word of the importer</td><td></td></tr><tr><td><code>lowkey</code></td><td>immutable local</td><td>let</td></tr><tr><td><code>highkey</code></td><td>mutable local</td><td>let mut</td></tr></tbody></table></div>
+<h3>Control flow</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>sus</code></td><td>if, with <code>nah sus</code> as else if and <code>nah</code> as else</td><td>if</td></tr><tr><td><code>nah</code></td><td>else / else if</td><td>else</td></tr><tr><td><code>grind</code></td><td>while loop</td><td>while</td></tr><tr><td><code>mog</code></td><td><code>mog i in 0..10</code> (or <code>0..=10</code>) counting loop</td><td>for i in 0..10</td></tr><tr><td><code>in</code></td><td>goes between the loop variable and its range</td><td></td></tr><tr><td><code>locked</code></td><td><code>locked in</code> loops forever</td><td>loop</td></tr><tr><td><code>ghost</code></td><td>break out of a loop</td><td>break</td></tr><tr><td><code>ratio</code></td><td>skip to the next iteration</td><td>continue</td></tr><tr><td><code>yeet</code></td><td>return</td><td>return</td></tr><tr><td><code>later</code></td><td>defer a call until the function exits, last in first out</td><td>defer</td></tr></tbody></table></div>
+<h3>Values, casts, memory</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>nocap</code></td><td>true</td><td>true</td></tr><tr><td><code>cap</code></td><td>false</td><td>false</td></tr><tr><td><code>nada</code></td><td>null pointer</td><td>nil / null</td></tr><tr><td><code>glowup</code></td><td>cast: <code>x glowup gyatt</code></td><td>as</td></tr><tr><td><code>rent</code></td><td><code>rent(T, n)</code> zeroed heap array of n T</td><td>calloc</td></tr><tr><td><code>evict</code></td><td>free it</td><td>free</td></tr><tr><td><code>chonk</code></td><td><code>chonk(T)</code> size of T in bytes</td><td>sizeof</td></tr></tbody></table></div>
+<h3>Built in calls</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>yap</code></td><td>print values separated by spaces, then a newline</td><td>println</td></tr><tr><td><code>mutter</code></td><td>same, no newline</td><td>print</td></tr><tr><td><code>spit</code></td><td>print one <code>npc</code> as a character</td><td>putchar</td></tr><tr><td><code>ohio</code></td><td>panic: message to stderr, exit code 1</td><td>panic</td></tr></tbody></table></div>
+<h3>Types</h3><div class="tablewrap"><table><thead><tr><th>kirky</th><th>means</th><th>like</th></tr></thead><tbody><tr><td><code>npc</code></td><td>unsigned 8 bit, also the type of <code>'c'</code></td><td>u8</td></tr><tr><td><code>mid</code></td><td>signed 16 bit</td><td>i16</td></tr><tr><td><code>rizz</code></td><td>signed 32 bit, the default for number literals</td><td>i32</td></tr><tr><td><code>gyatt</code></td><td>signed 64 bit</td><td>i64</td></tr><tr><td><code>sigma</code></td><td>unsigned 32 bit</td><td>u32</td></tr><tr><td><code>skibidi</code></td><td>unsigned 64 bit</td><td>u64 / usize</td></tr><tr><td><code>aura</code></td><td>64 bit float</td><td>f64</td></tr><tr><td><code>lowaura</code></td><td>32 bit float</td><td>f32</td></tr><tr><td><code>vibe</code></td><td>boolean</td><td>bool</td></tr><tr><td><code>nothin</code></td><td>no value (return type, or <code>*nothin</code> for void*)</td><td>void</td></tr></tbody></table></div></section>
+</div></main>
+<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+</body></html>

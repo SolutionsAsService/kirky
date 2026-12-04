@@ -1,0 +1,119 @@
+yo chat
+ngl differential test: all three backends must print exactly the same thing
+
+drip Vec
+  x: aura
+  y: aura
+ong
+
+drip Body
+  pos: Vec
+  vel: Vec
+  mass: lowaura
+  id: mid
+  alive: vibe
+ong
+
+bussin ANSWER: gyatt = -42
+bussin HALF: aura = 0.5
+bussin NAME: yap = "kirky"
+
+cook add(a: Vec, b: Vec) -> Vec
+  yeet Vec{ x: a.x + b.x, y: a.y + b.y }
+ong
+
+cook step(b: *Body, dt: aura)
+  b.pos = add(b.pos, Vec{ x: b.vel.x * dt, y: b.vel.y * dt })
+ong
+
+cook bump(p: *rizz)
+  *p += 1
+ong
+
+cook swap(a: *gyatt, b: *gyatt)
+  lowkey t = *a
+  *a = *b
+  *b = t
+ong
+
+cook collatz(n: sigma) -> sigma
+  highkey steps: sigma = 0
+  highkey m = n
+  grind m != 1
+    sus m % 2 == 0
+      m = m / 2
+    nah
+      m = m * 3 + 1
+    ong
+    steps += 1
+  ong
+  yeet steps
+ong
+
+cook fact(n: skibidi) -> skibidi
+  sus n <= 1
+    yeet 1
+  ong
+  yeet n * fact(n - 1)
+ong
+
+cook main()
+  ngl structs by value, nested fields, struct returns
+  highkey body = Body{ pos: Vec{ x: 1.0, y: 2.0 }, vel: Vec{ x: 0.5, y: -0.25 }, mass: 2.5, id: 7, alive: nocap }
+  mog i in 0..4
+    step(&body, 2.0)
+  ong
+  yap(body.pos.x, body.pos.y, body.mass, body.id, body.alive)
+  lowkey copy = body
+  body.pos.x = 100.0
+  yap(copy.pos.x, body.pos.x)
+
+  ngl pointers to locals
+  highkey n: rizz = 41
+  bump(&n)
+  bump(&n)
+  yap(n)
+  highkey a: gyatt = 111
+  highkey b: gyatt = -222
+  swap(&a, &b)
+  yap(a, b)
+
+  ngl integer wraparound and widths
+  highkey u: npc = 250
+  u += 10
+  highkey s: mid = 32767
+  s += 1
+  highkey w: rizz = 2147483647
+  w += 1
+  highkey uw: sigma = 0
+  uw -= 1
+  yap(u, s, w, uw)
+  yap(ANSWER, -7 / 2, -7 % 3, 7 / -2, 1 << 33 glowup gyatt, 0xFFFF_FFFF glowup skibidi + 1)
+  highkey big: skibidi = 18446744073709551615
+  big += 2
+  yap(big, fact(20), collatz(27))
+  lowkey neg: gyatt = -9
+  yap(neg >> 1, neg * neg, neg glowup skibidi, (-1 glowup mid) glowup npc)
+
+  ngl floats and casts
+  lowkey f: lowaura = 0.1
+  lowkey d = f glowup aura
+  yap(f, HALF * 3.0, 1.0 / 3.0, 1e10, 2.5e-7, 123456789.0, d > 0.1)
+  yap(3.99 glowup rizz, -3.99 glowup rizz, 300 glowup npc, nocap glowup rizz, 5 glowup vibe)
+
+  ngl strings and arrays
+  yap(NAME, NAME.len, NAME[1], "tab\there")
+  lowkey arr = rent(gyatt, 5)
+  mog i in 0..5
+    arr[i] = i glowup gyatt * 100
+  ong
+  highkey sum: gyatt = 0
+  mog i in 0..5
+    sum += arr[i]
+  ong
+  lowkey p2 = arr + 2
+  yap(sum, *p2, p2[1], p2 == arr)
+  evict(arr)
+ong
+
+touch grass

@@ -1,0 +1,60 @@
+[
+  { "group": "Shape of a file", "items": [
+    { "w": "yo", "means": "<code>yo chat</code> opens every file", "like": "HAI" },
+    { "w": "chat", "means": "second word of the opener", "like": "" },
+    { "w": "touch", "means": "<code>touch grass</code> ends every file", "like": "KTHXBYE" },
+    { "w": "grass", "means": "second word of the closer", "like": "" },
+    { "w": "ngl", "means": "line comment, to end of line", "like": "//", "nocheck": true },
+    { "w": "rant", "means": "block comment, runs until <code>tldr</code>", "like": "/* */", "nocheck": true },
+    { "w": "tldr", "means": "ends a <code>rant</code>", "like": "", "nocheck": true },
+    { "w": "ong", "means": "closes every block", "like": "} / end" }
+  ]},
+  { "group": "Things you declare", "items": [
+    { "w": "cook", "means": "function: <code>cook f(a: rizz) -&gt; rizz</code>", "like": "fn / func" },
+    { "w": "drip", "means": "struct, fields are <code>name: type</code> lines", "like": "struct" },
+    { "w": "bussin", "means": "global constant, literal only", "like": "const" },
+    { "w": "fanum", "means": "<code>fanum tax puts(s: *npc) -&gt; rizz</code> imports a C function", "like": "extern" },
+    { "w": "tax", "means": "second word of the importer", "like": "" },
+    { "w": "lowkey", "means": "immutable local", "like": "let" },
+    { "w": "highkey", "means": "mutable local", "like": "let mut" }
+  ]},
+  { "group": "Control flow", "items": [
+    { "w": "sus", "means": "if, with <code>nah sus</code> as else if and <code>nah</code> as else", "like": "if" },
+    { "w": "nah", "means": "else / else if", "like": "else" },
+    { "w": "grind", "means": "while loop", "like": "while" },
+    { "w": "mog", "means": "<code>mog i in 0..10</code> (or <code>0..=10</code>) counting loop", "like": "for i in 0..10" },
+    { "w": "in", "means": "goes between the loop variable and its range", "like": "" },
+    { "w": "locked", "means": "<code>locked in</code> loops forever", "like": "loop" },
+    { "w": "ghost", "means": "break out of a loop", "like": "break" },
+    { "w": "ratio", "means": "skip to the next iteration", "like": "continue" },
+    { "w": "yeet", "means": "return", "like": "return" },
+    { "w": "later", "means": "defer a call until the function exits, last in first out", "like": "defer" }
+  ]},
+  { "group": "Values, casts, memory", "items": [
+    { "w": "nocap", "means": "true", "like": "true" },
+    { "w": "cap", "means": "false", "like": "false" },
+    { "w": "nada", "means": "null pointer", "like": "nil / null" },
+    { "w": "glowup", "means": "cast: <code>x glowup gyatt</code>", "like": "as" },
+    { "w": "rent", "means": "<code>rent(T, n)</code> zeroed heap array of n T", "like": "calloc" },
+    { "w": "evict", "means": "free it", "like": "free" },
+    { "w": "chonk", "means": "<code>chonk(T)</code> size of T in bytes", "like": "sizeof" }
+  ]},
+  { "group": "Built in calls", "items": [
+    { "w": "yap", "means": "print values separated by spaces, then a newline", "like": "println" },
+    { "w": "mutter", "means": "same, no newline", "like": "print" },
+    { "w": "spit", "means": "print one <code>npc</code> as a character", "like": "putchar" },
+    { "w": "ohio", "means": "panic: message to stderr, exit code 1", "like": "panic" }
+  ]},
+  { "group": "Types", "items": [
+    { "w": "npc", "means": "unsigned 8 bit, also the type of <code>'c'</code>", "like": "u8" },
+    { "w": "mid", "means": "signed 16 bit", "like": "i16" },
+    { "w": "rizz", "means": "signed 32 bit, the default for number literals", "like": "i32" },
+    { "w": "gyatt", "means": "signed 64 bit", "like": "i64" },
+    { "w": "sigma", "means": "unsigned 32 bit", "like": "u32" },
+    { "w": "skibidi", "means": "unsigned 64 bit", "like": "u64 / usize" },
+    { "w": "aura", "means": "64 bit float", "like": "f64" },
+    { "w": "lowaura", "means": "32 bit float", "like": "f32" },
+    { "w": "vibe", "means": "boolean", "like": "bool" },
+    { "w": "nothin", "means": "no value (return type, or <code>*nothin</code> for void*)", "like": "void" }
+  ]}
+]

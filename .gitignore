@@ -3,3 +3,4 @@
 *.obj
 __pycache__/
 tests/.build/
+tests/.*.ky

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+{{head:kirky targets: LLVM, JavaScript, C99|One kirky function, three compilers: the real emitted LLVM IR, JavaScript and C99 for the same fib.}}
+</head><body>
+{{nav}}
+<main id="main"><div class="wrap">
+<div class="pagehead"><h1>Three targets</h1><p class="lede">Pick with <code>--target llvm|js|c</code>. The source never changes. Below is the real output for the same <code>fib</code>.</p></div>
+<section class="block"><h2>Source</h2><pre><code>{{fib-src}}</code></pre></section>
+<section class="block" id="llvm"><h2>LLVM IR</h2><p>The default. Textual IR with opaque pointers, handed to clang for optimisation and native code.</p><pre><code>{{fib-llvm}}</code></pre></section>
+<section class="block" id="js"><h2>JavaScript</h2><p>One 64 MB ArrayBuffer is linear memory, so pointers, structs and <code>rent</code> behave as on native. 64-bit integers are BigInt. Runs in node, browsers and workers.</p><pre><code>{{fib-js}}</code></pre></section>
+<section class="block" id="c"><h2>C99</h2><p>Readable C, build with <code>clang -fwrapv</code>. libc symbols are bound with asm aliases so user declarations never collide.</p><pre><code>{{fib-c}}</code></pre></section>
+<section class="block"><h2>Hello, three ways</h2><p>The one-line <code>yap("we are so back")</code> becomes:</p><pre><code>{{snipm:llvm}}
+{{snipm:js}}
+{{snipm:c}}</code></pre></section>
+</div></main>
+{{footer}}
+</body></html>

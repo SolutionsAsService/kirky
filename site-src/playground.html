@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+{{head:kirky playground|Write kirky, compile it with the real compiler running as WebAssembly in your tab, and run the JavaScript output.}}
+</head><body>
+{{nav}}
+<main id="main"><div class="wrap">
+<div class="pagehead"><h1>Playground</h1><p class="lede">The real compiler, {{fig:wasm_kb}} KB of wasm, in your tab. Ctrl+Enter runs. Output runs as JS in a worker.</p></div>
+<div class="pg">
+<section><h2>source</h2>
+<div class="tools"><label for="ex">example</label><select id="ex"></select><button class="run" id="run" type="button">run &#9654;</button><button class="run" id="share" type="button" style="background:var(--paper)">copy link</button></div>
+<textarea id="src" spellcheck="false" aria-label="kirky source"></textarea></section>
+<section><h2>output</h2><pre id="out" aria-live="polite"></pre>
+<div class="tools"><label for="tg">generated</label><select id="tg"><option value="js">JavaScript</option><option value="llvm">LLVM IR</option><option value="c">C99</option></select></div>
+<pre id="gen"></pre><div id="status">loading compiler&hellip;</div></section>
+</div>
+<noscript><p>The playground needs JavaScript and WebAssembly.</p></noscript>
+</div></main>
+{{footer}}
+<script type="module">
+import { compile, runJs, BACKEND } from './kirky.js';
+import examples from './examples.js';
+const $ = (id) => document.getElementById(id);
+const src = $('src'), out = $('out'), gen = $('gen'), st = $('status'), ex = $('ex'), tg = $('tg');
+ex.innerHTML = examples.map((e) => `<option value="${e.id}">${e.title}</option>`).join('');
+const status = (t, c) => { st.textContent = t; st.className = c || ''; };
+function load() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('src')) { try { src.value = decodeURIComponent(escape(atob(h.get('src')))); return; } catch {} }
+  const id = h.get('ex') || 'hello', e = examples.find((x) => x.id === id) || examples[0];
+  ex.value = e.id; src.value = e.src;
+}
+let gen_ = 0;
+async function go() {
+  const n = ++gen_;
+  out.textContent = '';
+  const r = await compile(src.value, BACKEND[tg.value]);
+  if (n !== gen_) return;
+  if (r.error) { gen.textContent = ''; status(`${r.line ? 'line ' + r.line + ': ' : ''}ohio! ${r.error}`, 'err'); return; }
+  gen.textContent = r.code;
+  const js = tg.value === 'js' ? r : await compile(src.value, BACKEND.js);
+  status('running…');
+  const res = await runJs(js.code, { onOut: (s) => { out.textContent += s; }, onErr: (s) => { out.textContent += s; } });
+  if (n !== gen_) return;
+  status(res.timeout ? 'timed out after 5s' : `exit ${res.code}`, res.timeout || res.code ? 'err' : 'ok');
+}
+ex.onchange = () => { src.value = examples.find((e) => e.id === ex.value).src; go(); };
+tg.onchange = go;
+$('run').onclick = go;
+$('share').onclick = async () => {
+  const u = location.href.split('#')[0] + '#src=' + btoa(unescape(encodeURIComponent(src.value)));
+  history.replaceState(null, '', u);
+  try { await navigator.clipboard.writeText(u); status('link copied', 'ok'); } catch { status('link is in the address bar', 'ok'); }
+};
+src.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); }
+  else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const s = src.selectionStart; src.setRangeText('  ', s, src.selectionEnd, 'end'); }
+});
+load(); go();
+</script>
+</body></html>

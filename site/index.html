@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kirky: a systems language in brainrot</title>
+<meta name="description" content="kirky is a low-level systems language written in 2020s brainrot. One source compiles to LLVM IR, JavaScript and C99. The whole compiler runs in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kirky.shadw.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="kirky: a systems language in brainrot"><meta property="og:description" content="kirky is a low-level systems language written in 2020s brainrot. One source compiles to LLVM IR, JavaScript and C99. The whole compiler runs in your browser.">
+<meta property="og:url" content="https://kirky.shadw.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c8ff2e">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
+<main id="main">
+<div class="hero-title"><h1>A systems language <em>in brainrot.</em> One source, three targets.</h1></div>
+<div class="poster"><div class="poster-grid">
+  <div class="compile">
+    <a class="src" href="targets.html" aria-label="One kirky source, compiled to 3 targets"><small>ONE SOURCE &middot; 3 TARGETS &darr;</small><code><span class="mk">yap</span>("we are so back")</code></a>
+    <div class="strips">
+      <a class="strip s-llvm" href="targets.html#llvm"><div class="tag"><b>LLVM</b><span>16 lines</span></div><div class="body"><pre>declare i32 @<b class="hit">printf</b>(ptr, ...)</pre><div class="bar-len" style="--n:12"></div></div></a>
+      <a class="strip s-js" href="targets.html#js"><div class="tag"><b>JS</b><span>136 lines</span></div><div class="body"><pre><b class="hit">$w</b>(&quot;we are so back\n&quot;);</pre><div class="bar-len" style="--n:100"></div></div></a>
+      <a class="strip s-c" href="targets.html#c"><div class="tag"><b>C99</b><span>25 lines</span></div><div class="body"><pre><b class="hit">ky_printf</b>(&quot;we are so back\n&quot;);</pre><div class="bar-len" style="--n:18"></div></div></a>
+    </div>
+  </div>
+  <div class="tiles">
+    <a class="tile wide t-acid" href="playground.html"><span class="name">Playground</span><span class="row"><span class="fig">110 KB<small>the whole compiler runs in this tab</small></span><span class="play-mark" aria-hidden="true"></span></span></a>
+    <a class="tile t-hot" href="language.html"><span class="name">Language</span><span class="fig">46<small>reserved words</small></span></a>
+    <a class="tile t-cobalt" href="examples.html"><span class="name">Examples</span><span class="fig">5<small>programs, 27 identical runs</small></span></a>
+    <a class="tile wide t-orange" href="get.html"><span class="name">Get</span><span class="row"><span class="fig">3027<small>lines of C, no dependencies</small></span></span></a>
+  </div>
+</div></div>
+
+<div class="wrap">
+<section class="block"><h2>What it looks like</h2>
+<div class="two"><div><h3>fib.ky</h3><pre><code>yo chat
+
+cook fib(n: rizz) -&gt; rizz
+  sus n &lt; 2
+    yeet n
+  ong
+  yeet fib(n - 1) + fib(n - 2)
+ong
+
+cook main()
+  yap(fib(10))
+ong
+
+touch grass
+</code></pre></div><div><h3>runs the same everywhere</h3><p>That file compiles to LLVM IR, JavaScript and C99. Output is byte for byte the same on all three, checked on every build.</p><div class="cta"><a class="btn" href="playground.html#ex=hello">Try it</a><a class="btn alt" href="language.html">Read the words</a></div></div></div>
+</section>
+<section class="block"><h2>Why it exists</h2>
+<div class="cols"><div><h3>Low level</h3><p>Pointers, structs, <code>rent</code> and <code>evict</code>, <code>later</code> for defer, C interop with <code>fanum tax</code>. Think Go meets Rust, with fewer rules and more slang.</p></div><div><h3>Real toolchain</h3><p>The native path emits LLVM IR and hands it to clang. No interpreter hiding behind the jokes.</p></div><div><h3>Many targets</h3><p>Same source, same output on LLVM, JS and C. The JS target runs in browsers, node and workers.</p></div></div></section>
+<section class="block"><h2>Proof, not vibes</h2><p>Every example and test program, run on every target, compared against the expected output. This table is generated from a real run when the site is built.</p><div class="tablewrap"><table class="matrix proof"><thead><tr><th>program</th><th>llvm</th><th>c</th><th>js</th></tr></thead><tbody><tr><td><code>examples/ffi_and_strings.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>examples/fizzbuzz.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>examples/hello.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>examples/linked_list.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>examples/sigma_math.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>tests/defer_order.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>tests/ohio_panics.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>tests/semantics.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr><tr><td><code>tests/short_circuit_scoping.ky</code></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td><td><span class="ok">same</span></td></tr></tbody></table></div></section>
+<section class="block"><h2>Start</h2><div class="cta"><a class="btn" href="playground.html">Open the playground</a><a class="btn alt" href="get.html">Build it from source</a></div></section>
+</div>
+</main>
+<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+</body></html>

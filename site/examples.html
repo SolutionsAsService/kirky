@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kirky examples</title>
+<meta name="description" content="{{fig:examples">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kirky.shadw.app/examples">
+<meta property="og:type" content="website"><meta property="og:title" content="kirky examples"><meta property="og:description" content="{{fig:examples">
+<meta property="og:url" content="https://kirky.shadw.app/examples">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c8ff2e">
+<link rel="stylesheet" href="style.css"> real kirky programs, each verified to print the same output on LLVM, JS and C.}}
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html" aria-label="kirky home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0b0b0b"/><path fill="#c8ff2e" d="M15 12h11v17l16-17h14L38 31l20 21H43L26 35v17H15z"/></svg>kirky</a>
+<nav aria-label="Main"><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html" aria-current="page">examples</a><a href="get.html">get</a><a class="gh" href="https://github.com/SolutionsAsService/kirky">github</a></nav></header>
+<main id="main"><div class="wrap">
+<div class="pagehead"><h1>Examples</h1><p class="lede">5 programs. Each one is checked on all three targets, every build.</p></div>
+<article class="ex" id="ffi_and_strings"><header><h3>talking to libc</h3><a href="playground.html#ex=ffi_and_strings">open in playground &rarr;</a></header><p><code>fanum tax</code> imports <code>puts</code>, <code>printf</code> and <code>strlen</code>. <code>yap</code> strings are a pointer plus a length; pass <code>.ptr</code> to C.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<span class="cm">ngl talking to libc, yap strings are {ptr, len}, later runs on the way out</span>
+
+<span class="kw">fanum</span> <span class="kw">tax</span> puts(s: *<span class="ty">npc</span>) -&gt; <span class="ty">rizz</span>
+<span class="kw">fanum</span> <span class="kw">tax</span> printf(fmt: *<span class="ty">npc</span>, ...) -&gt; <span class="ty">rizz</span>
+<span class="kw">fanum</span> <span class="kw">tax</span> strlen(s: *<span class="ty">npc</span>) -&gt; <span class="ty">skibidi</span>
+
+<span class="kw">cook</span> count_vowels(s: <span class="ty">yap</span>) -&gt; <span class="ty">rizz</span>
+  <span class="kw">highkey</span> n = 0
+  <span class="kw">mog</span> i <span class="kw">in</span> 0..s.len
+    <span class="kw">lowkey</span> c = s[i]
+    <span class="kw">sus</span> c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+      n += 1
+    <span class="kw">ong</span>
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> n
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> main() -&gt; <span class="ty">rizz</span>
+  <span class="kw">later</span> puts(<span class="st">&quot;bye chat&quot;</span>.ptr)
+  <span class="kw">lowkey</span> msg = <span class="st">&quot;skibidi toilet rizz&quot;</span>
+  printf(<span class="st">&quot;%s has %d chars\n&quot;</span>.ptr, msg.ptr, strlen(msg.ptr) <span class="kw">glowup</span> <span class="ty">rizz</span>)
+  <span class="ty">yap</span>(<span class="st">&quot;vowels:&quot;</span>, count_vowels(msg), <span class="st">&quot;len:&quot;</span>, msg.len)
+  <span class="kw">sus</span> msg.len &gt; 100
+    <span class="kw">ohio</span>(<span class="st">&quot;this should never run&quot;</span>)
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> 0
+<span class="kw">ong</span>
+
+<span class="kw">touch</span> <span class="kw">grass</span>
+</code></pre></article>
+<article class="ex" id="fizzbuzz"><header><h3>fizzbuzz</h3><a href="playground.html#ex=fizzbuzz">open in playground &rarr;</a></header><p>Ranges with <code>mog</code>, an <code>sus</code> / <code>nah sus</code> / <code>nah</code> chain, and <code>%</code>.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<span class="cm">ngl classic. no cap this is the interview question</span>
+
+<span class="kw">cook</span> main()
+  <span class="kw">mog</span> i <span class="kw">in</span> 1..=20
+    <span class="kw">sus</span> i % 15 == 0
+      <span class="ty">yap</span>(<span class="st">&quot;fizzbuzz&quot;</span>)
+    <span class="kw">nah</span> <span class="kw">sus</span> i % 3 == 0
+      <span class="ty">yap</span>(<span class="st">&quot;fizz&quot;</span>)
+    <span class="kw">nah</span> <span class="kw">sus</span> i % 5 == 0
+      <span class="ty">yap</span>(<span class="st">&quot;buzz&quot;</span>)
+    <span class="kw">nah</span>
+      <span class="ty">yap</span>(i)
+    <span class="kw">ong</span>
+  <span class="kw">ong</span>
+<span class="kw">ong</span>
+
+<span class="kw">touch</span> <span class="kw">grass</span>
+</code></pre></article>
+<article class="ex" id="hello"><header><h3>hello</h3><a href="playground.html#ex=hello">open in playground &rarr;</a></header><p>The whole language shape in six lines: the opener, one <code>cook</code>, the closer.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<span class="cm">ngl the smallest kirky program</span>
+
+<span class="kw">cook</span> main()
+  <span class="ty">yap</span>(<span class="st">&quot;hello chat, we are so back&quot;</span>)
+<span class="kw">ong</span>
+
+<span class="kw">touch</span> <span class="kw">grass</span>
+</code></pre></article>
+<article class="ex" id="linked_list"><header><h3>linked list</h3><a href="playground.html#ex=linked_list">open in playground &rarr;</a></header><p>Heap nodes with <code>rent</code>, a pointer walk with <code>grind</code>, and <code>later</code> freeing the whole list when <code>main</code> exits.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<span class="cm">ngl a linked list with manual memory. rent = calloc, evict = free, later = defer</span>
+
+<span class="kw">drip</span> Node
+  val: <span class="ty">rizz</span>
+  next: *Node
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> push(head: *Node, v: <span class="ty">rizz</span>) -&gt; *Node
+  <span class="kw">lowkey</span> n = <span class="kw">rent</span>(Node, 1)
+  n.val = v
+  n.next = head
+  <span class="kw">yeet</span> n
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> sum(head: *Node) -&gt; <span class="ty">rizz</span>
+  <span class="kw">highkey</span> total = 0
+  <span class="kw">highkey</span> cur = head
+  <span class="kw">grind</span> cur != <span class="kw">nada</span>
+    total += cur.val
+    cur = cur.next
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> total
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> free_all(head: *Node)
+  <span class="kw">highkey</span> cur = head
+  <span class="kw">grind</span> cur != <span class="kw">nada</span>
+    <span class="kw">lowkey</span> nxt = cur.next
+    <span class="kw">evict</span>(cur)
+    cur = nxt
+  <span class="kw">ong</span>
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> main() -&gt; <span class="ty">rizz</span>
+  <span class="kw">highkey</span> list: *Node = <span class="kw">nada</span>
+  <span class="kw">mog</span> i <span class="kw">in</span> 1..=10
+    list = push(list, i * i)
+  <span class="kw">ong</span>
+  <span class="kw">later</span> free_all(list)
+  <span class="ty">yap</span>(<span class="st">&quot;sum of squares 1..10 =&quot;</span>, sum(list))
+  <span class="kw">sus</span> sum(list) == 385
+    <span class="ty">yap</span>(<span class="st">&quot;W, math is mathing&quot;</span>)
+    <span class="kw">yeet</span> 0
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> 1
+<span class="kw">ong</span>
+
+<span class="kw">touch</span> <span class="kw">grass</span>
+</code></pre></article>
+<article class="ex" id="sigma_math"><header><h3>sigma math</h3><a href="playground.html#ex=sigma_math">open in playground &rarr;</a></header><p>Structs, floats, casts with <code>glowup</code>, a sieve on rented memory, shifts and unsigned arithmetic.</p><pre><code><span class="kw">yo</span> <span class="kw">chat</span>
+<span class="cm">ngl structs, floats, casts, arrays, bit tricks, constants</span>
+
+<span class="kw">bussin</span> SKIBIDI_LIMIT: <span class="ty">gyatt</span> = 50
+<span class="kw">bussin</span> RIZZ_FACTOR: <span class="ty">aura</span> = 1.5
+
+<span class="kw">drip</span> Vec2
+  x: <span class="ty">aura</span>
+  y: <span class="ty">aura</span>
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> len2(v: Vec2) -&gt; <span class="ty">aura</span>
+  <span class="kw">yeet</span> v.x * v.x + v.y * v.y
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> fib(n: <span class="ty">gyatt</span>) -&gt; <span class="ty">gyatt</span>
+  <span class="kw">sus</span> n &lt; 2
+    <span class="kw">yeet</span> n
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> fib(n - 1) + fib(n - 2)
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> isqrt(n: <span class="ty">gyatt</span>) -&gt; <span class="ty">gyatt</span>
+  <span class="kw">highkey</span> lo: <span class="ty">gyatt</span> = 0
+  <span class="kw">highkey</span> hi = n
+  <span class="kw">grind</span> lo &lt; hi
+    <span class="kw">lowkey</span> m = (lo + hi + 1) / 2
+    <span class="kw">sus</span> m * m &lt;= n
+      lo = m
+    <span class="kw">nah</span>
+      hi = m - 1
+    <span class="kw">ong</span>
+  <span class="kw">ong</span>
+  <span class="kw">yeet</span> lo
+<span class="kw">ong</span>
+
+<span class="kw">cook</span> main()
+  <span class="kw">lowkey</span> v = Vec2{ x: 3.0, y: 4.0 }
+  <span class="ty">yap</span>(<span class="st">&quot;len2 =&quot;</span>, len2(v), <span class="st">&quot;scaled =&quot;</span>, len2(v) * RIZZ_FACTOR)
+  <span class="ty">yap</span>(<span class="st">&quot;fib(30) =&quot;</span>, fib(30))
+  <span class="ty">yap</span>(<span class="st">&quot;isqrt(1000000007) =&quot;</span>, isqrt(1000000007))
+  <span class="ty">yap</span>(<span class="st">&quot;limit&quot;</span>, SKIBIDI_LIMIT, <span class="st">&quot;aura&quot;</span>, v.x <span class="kw">glowup</span> <span class="ty">rizz</span>)
+
+  <span class="cm">ngl sieve on rented memory</span>
+  <span class="kw">lowkey</span> sieve = <span class="kw">rent</span>(<span class="ty">vibe</span>, SKIBIDI_LIMIT + 1)
+  <span class="kw">highkey</span> count = 0
+  <span class="kw">mog</span> i <span class="kw">in</span> 2..=SKIBIDI_LIMIT
+    <span class="kw">sus</span> !sieve[i]
+      count += 1
+      <span class="kw">highkey</span> j = i * i
+      <span class="kw">grind</span> j &lt;= SKIBIDI_LIMIT
+        sieve[j] = <span class="kw">nocap</span>
+        j += i
+      <span class="kw">ong</span>
+    <span class="kw">ong</span>
+  <span class="kw">ong</span>
+  <span class="kw">evict</span>(sieve)
+  <span class="ty">yap</span>(<span class="st">&quot;primes &lt;= 50:&quot;</span>, count)
+
+  <span class="kw">lowkey</span> big: <span class="ty">sigma</span> = 4000000000
+  <span class="ty">yap</span>(<span class="st">&quot;unsigned&quot;</span>, big, <span class="st">&quot;shifted&quot;</span>, big &gt;&gt; 4, <span class="st">&quot;xor&quot;</span>, 0xFF ^ 0x0F)
+  <span class="ty">yap</span>(<span class="kw">chonk</span>(Vec2), <span class="kw">chonk</span>(<span class="ty">rizz</span>), <span class="kw">chonk</span>(<span class="ty">gyatt</span>))
+  <span class="kw">mutter</span>(<span class="st">&quot;no newline then &quot;</span>)
+  <span class="kw">spit</span>('!')
+  <span class="kw">spit</span>('\n')
+<span class="kw">ong</span>
+
+<span class="kw">touch</span> <span class="kw">grass</span>
+</code></pre></article>
+</div></main>
+<footer><div class="wrap"><div><a href="index.html">home</a><a href="playground.html">playground</a><a href="language.html">language</a><a href="targets.html">targets</a><a href="examples.html">examples</a><a href="get.html">get</a><a href="https://github.com/SolutionsAsService/kirky">source</a></div><div>kirky 3027 lines of C. MIT licensed. touch grass.</div></div></footer>
+</body></html>

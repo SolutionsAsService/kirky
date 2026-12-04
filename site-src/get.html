@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+{{head:Get kirky|Build the kirky compiler: {{fig:cloc}} lines of C23 and clang, nothing else.}}
+</head><body>
+{{nav}}
+<main id="main"><div class="wrap">
+<div class="pagehead"><h1>Get it</h1><p class="lede">{{fig:cloc}} lines of C23. Needs clang. The LLVM target also needs clang at run time; the JS target needs node to run.</p></div>
+<section class="block"><h2>Build</h2><pre><code>git clone https://github.com/SolutionsAsService/kirky
+cd kirky
+clang -std=c23 -O2 src/*.c -o kirky</code></pre><p>Or run <code>make</code> (Linux, macOS) or <code>build.cmd</code> (Windows).</p></section>
+<section class="block"><h2>Use</h2><pre><code>kirky run examples/hello.ky                 # LLVM, then run
+kirky run examples/hello.ky --target js     # JavaScript via node
+kirky run examples/hello.ky --target c      # C99 via clang
+kirky build examples/hello.ky -o hello      # native executable
+kirky emit examples/hello.ky --target js    # print generated code</code></pre></section>
+<section class="block"><h2>The playground</h2><p>It is the same C compiler built to a {{fig:wasm_kb}} KB wasm module with <code>--target=wasm32</code>. Rebuild the site with <code>node tools/build_site.mjs</code>.</p><div class="cta"><a class="btn" href="playground.html">Open it</a><a class="btn alt" href="https://github.com/SolutionsAsService/kirky">Source on GitHub</a></div></section>
+</div></main>
+{{footer}}
+</body></html>
