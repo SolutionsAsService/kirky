@@ -1,0 +1,49 @@
+yo chat
+ngl a linked list with manual memory. rent = calloc, evict = free, later = defer
+
+drip Node
+  val: rizz
+  next: *Node
+ong
+
+cook push(head: *Node, v: rizz) -> *Node
+  lowkey n = rent(Node, 1)
+  n.val = v
+  n.next = head
+  yeet n
+ong
+
+cook sum(head: *Node) -> rizz
+  highkey total = 0
+  highkey cur = head
+  grind cur != nada
+    total += cur.val
+    cur = cur.next
+  ong
+  yeet total
+ong
+
+cook free_all(head: *Node)
+  highkey cur = head
+  grind cur != nada
+    lowkey nxt = cur.next
+    evict(cur)
+    cur = nxt
+  ong
+ong
+
+cook main() -> rizz
+  highkey list: *Node = nada
+  mog i in 1..=10
+    list = push(list, i * i)
+  ong
+  later free_all(list)
+  yap("sum of squares 1..10 =", sum(list))
+  sus sum(list) == 385
+    yap("W, math is mathing")
+    yeet 0
+  ong
+  yeet 1
+ong
+
+touch grass

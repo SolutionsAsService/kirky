@@ -1,0 +1,21 @@
+yo chat
+ngl later runs in reverse on every exit path, main returns the exit code
+
+fanum tax puts(s: *npc) -> rizz
+
+cook early(n: rizz) -> rizz
+  later puts("early: cleanup 1".ptr)
+  later puts("early: cleanup 2".ptr)
+  sus n > 0
+    yeet n * 2
+  ong
+  yeet 0
+ong
+
+cook main() -> rizz
+  yap(early(21))
+  yap(early(0))
+  yeet 7
+ong
+
+touch grass

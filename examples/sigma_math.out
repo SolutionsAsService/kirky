@@ -1,0 +1,8 @@
+len2 = 25 scaled = 37.5
+fib(30) = 832040
+isqrt(1000000007) = 31622
+limit 50 aura 3
+primes <= 50: 15
+unsigned 4000000000 shifted 250000000 xor 240
+16 4 8
+no newline then !

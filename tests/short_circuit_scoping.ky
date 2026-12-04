@@ -1,0 +1,42 @@
+yo chat
+ngl && and || must not evaluate the right side when the left decides; shadowing; elif chain; ratio/ghost
+
+cook boom() -> vibe
+  yap("BOOM should not print")
+  yeet nocap
+ong
+
+cook main()
+  sus cap && boom()
+    yap("no")
+  ong
+  sus nocap || boom()
+    yap("or short-circuited")
+  ong
+  lowkey x = 1
+  sus x == 1
+    lowkey x = 2.5
+    yap("inner", x)
+  ong
+  yap("outer", x)
+  highkey i = 0
+  grind nocap
+    i += 1
+    sus i < 3
+      ratio
+    nah sus i == 5
+      ghost
+    ong
+    yap("i =", i)
+  ong
+  highkey k = 0
+  locked in
+    k += 1
+    sus k > 2
+      ghost
+    ong
+  ong
+  yap("k", k, 7 / 2, -7 / 2, 7 % 3, 1 << 10, nocap, cap, 2.0 / 4.0)
+ong
+
+touch grass

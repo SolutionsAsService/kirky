@@ -1,0 +1,68 @@
+yo chat
+ngl structs, floats, casts, arrays, bit tricks, constants
+
+bussin SKIBIDI_LIMIT: gyatt = 50
+bussin RIZZ_FACTOR: aura = 1.5
+
+drip Vec2
+  x: aura
+  y: aura
+ong
+
+cook len2(v: Vec2) -> aura
+  yeet v.x * v.x + v.y * v.y
+ong
+
+cook fib(n: gyatt) -> gyatt
+  sus n < 2
+    yeet n
+  ong
+  yeet fib(n - 1) + fib(n - 2)
+ong
+
+cook isqrt(n: gyatt) -> gyatt
+  highkey lo: gyatt = 0
+  highkey hi = n
+  grind lo < hi
+    lowkey m = (lo + hi + 1) / 2
+    sus m * m <= n
+      lo = m
+    nah
+      hi = m - 1
+    ong
+  ong
+  yeet lo
+ong
+
+cook main()
+  lowkey v = Vec2{ x: 3.0, y: 4.0 }
+  yap("len2 =", len2(v), "scaled =", len2(v) * RIZZ_FACTOR)
+  yap("fib(30) =", fib(30))
+  yap("isqrt(1000000007) =", isqrt(1000000007))
+  yap("limit", SKIBIDI_LIMIT, "aura", v.x glowup rizz)
+
+  ngl sieve on rented memory
+  lowkey sieve = rent(vibe, SKIBIDI_LIMIT + 1)
+  highkey count = 0
+  mog i in 2..=SKIBIDI_LIMIT
+    sus !sieve[i]
+      count += 1
+      highkey j = i * i
+      grind j <= SKIBIDI_LIMIT
+        sieve[j] = nocap
+        j += i
+      ong
+    ong
+  ong
+  evict(sieve)
+  yap("primes <= 50:", count)
+
+  lowkey big: sigma = 4000000000
+  yap("unsigned", big, "shifted", big >> 4, "xor", 0xFF ^ 0x0F)
+  yap(chonk(Vec2), chonk(rizz), chonk(*npc))
+  mutter("no newline then ")
+  spit('!')
+  spit('\n')
+ong
+
+touch grass

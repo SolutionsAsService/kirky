@@ -1,0 +1,30 @@
+yo chat
+ngl talking to libc, yap strings are {ptr, len}, later runs on the way out
+
+fanum tax puts(s: *npc) -> rizz
+fanum tax printf(fmt: *npc, ...) -> rizz
+fanum tax strlen(s: *npc) -> skibidi
+
+cook count_vowels(s: yap) -> rizz
+  highkey n = 0
+  mog i in 0..s.len
+    lowkey c = s[i]
+    sus c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+      n += 1
+    ong
+  ong
+  yeet n
+ong
+
+cook main() -> rizz
+  later puts("bye chat".ptr)
+  lowkey msg = "skibidi toilet rizz"
+  printf("%s has %d chars\n".ptr, msg.ptr, strlen(msg.ptr) glowup rizz)
+  yap("vowels:", count_vowels(msg), "len:", msg.len)
+  sus msg.len > 100
+    ohio("this should never run")
+  ong
+  yeet 0
+ong
+
+touch grass

@@ -1,0 +1,6 @@
+or short-circuited
+inner 2.5
+outer 1
+i = 3
+i = 4
+k 3 3 -3 1 1024 nocap cap 0.5
